@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DIVAN — Ресторан высокой кухни</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand" aria-label="DIVAN">
+          <span class="brand-name">DIVAN</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-city" data-i18n="brand.city">ТАШКЕНТ</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="#menu" class="nav-link" data-i18n="nav.menu">Меню</a>
+          <a href="#about" class="nav-link" data-i18n="nav.about"
+            >О ресторане</a
+          >
+          <a href="#banquets" class="nav-link" data-i18n="nav.banquets"
+            >Банкеты</a
+          >
+          <a href="#contacts" class="nav-link" data-i18n="nav.contacts"
+            >Контакты</a
+          >
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Язык">
+            <button
+              type="button"
+              class="lang-btn is-active"
+              data-lang="ru"
+              aria-pressed="true"
+            >
+              RU
+            </button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang="uz"
+              aria-pressed="false"
+            >
+              UZ
+            </button>
+          </div>
+
+          <span class="header-sep" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            aria-label="Переключить тему"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              ></path>
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm header-book-btn"
+            data-open-drawer="booking"
+            data-i18n="nav.book"
+          >
+            Забронировать
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn burger-btn"
+            id="burger-btn"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= MOBILE NAVIGATION ================= -->
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <div class="mobile-nav-panel">
+        <div class="mobile-nav-top">
+          <span class="brand-name">DIVAN</span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="mobile-nav-close"
+            aria-label="Закрыть меню"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mobile-nav-links" aria-label="Мобильная навигация">
+          <a href="#menu" class="mobile-link" data-i18n="nav.menu">Меню</a>
+          <a href="#about" class="mobile-link" data-i18n="nav.about"
+            >О ресторане</a
+          >
+          <a href="#banquets" class="mobile-link" data-i18n="nav.banquets"
+            >Банкеты</a
+          >
+          <a href="#contacts" class="mobile-link" data-i18n="nav.contacts"
+            >Контакты</a
+          >
+        </nav>
+
+        <div class="mobile-nav-controls">
+          <div class="lang-switch" role="group" aria-label="Язык">
+            <button
+              type="button"
+              class="lang-btn is-active"
+              data-lang="ru"
+              aria-pressed="true"
+            >
+              RU
+            </button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang="uz"
+              aria-pressed="false"
+            >
+              UZ
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-primary btn-full"
+            data-open-drawer="booking"
+            data-i18n="hero.cta"
+          >
+            Забронировать стол
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main>
+      <!-- 1. HERO -->
+      <section class="hero" id="hero">
+        <canvas
+          id="hero-canvas"
+          class="hero-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="container hero-inner">
+          <div class="hero-meta">
+            <span data-i18n="hero.metaLeft">РЕСТОРАН И САД</span>
+            <span data-i18n="hero.metaRight">ЕЖЕДНЕВНО 09:00 — 00:00</span>
+          </div>
+
+          <div class="hero-content">
+            <h1 class="hero-title">DIVAN</h1>
+            <div class="hero-row">
+              <p class="hero-slogan" data-i18n="hero.slogan">
+                Современная гастрономия, винная коллекция и тихий сад в центре
+                города.
+              </p>
+              <button
+                type="button"
+                class="btn btn-primary btn-lg"
+                data-open-drawer="booking"
+                data-i18n="hero.cta"
+              >
+                Забронировать стол
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-bottom">
+            <a href="#menu" class="scroll-cue">
+              <span data-i18n="hero.scroll">Перейти к меню</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MENU -->
+      <section class="section" id="menu">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow" data-i18n="menu.eyebrow">ГАСТРОНОМИЯ</p>
+              <h2 class="section-title" data-i18n="menu.title">Меню</h2>
+            </div>
+            <p class="section-lead" data-i18n="menu.lead">
+              Восемь авторских разделов — от неспешных завтраков на террасе до
+              вечерних блюд на открытом огне и винной карты.
+            </p>
+          </div>
+
+          <div class="menu-grid" id="menu-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. ABOUT -->
+      <section class="section section-bordered" id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow" data-i18n="about.eyebrow">ПРОСТРАНСТВО</p>
+              <h2 class="section-title" data-i18n="about.title">О ресторане</h2>
+            </div>
+            <p class="section-lead" data-i18n="about.lead">
+              Архитектура уединения: тенистый сад, всесезонная терраса и два
+              этажа с разным ритмом вечера.
+            </p>
+          </div>
+
+          <div class="about-layout">
+            <div class="about-controls reveal">
+              <div class="space-tabs" id="space-tabs" role="tablist"></div>
+
+              <div class="about-copy">
+                <p class="about-description" id="about-space-desc"></p>
+                <button
+                  type="button"
+                  class="btn btn-hairline"
+                  data-open-drawer="about"
+                  data-i18n="about.more"
+                >
+                  Узнать подробнее
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="about-stage reveal"
+              id="about-stage"
+              data-photo-slot="about-terrace"
+            >
+              <div class="stage-visual" data-tint="warm">
+                <span class="corner-mark corner-tl" aria-hidden="true"></span>
+                <span class="corner-mark corner-br" aria-hidden="true"></span>
+
+                <div class="stage-svg-wrap" id="about-space-svg"></div>
+
+                <div class="stage-overlay">
+                  <div>
+                    <span class="stage-code" id="about-space-code"></span>
+                    <h3 class="stage-title" id="about-space-title"></h3>
+                  </div>
+                  <span class="stage-badge" id="about-space-badge"></span>
+                </div>
+              </div>
+
+              <div class="stage-specs">
+                <div class="spec-item">
+                  <span class="spec-label" data-i18n="about.specAtmosphere"
+                    >АТМОСФЕРА</span
+                  >
+                  <span class="spec-value" id="about-spec-atmosphere"></span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label" data-i18n="about.specCapacity"
+                    >ПОСАДКА</span
+                  >
+                  <span class="spec-value" id="about-spec-capacity"></span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label" data-i18n="about.specFormat"
+                    >ФОРМАТ</span
+                  >
+                  <span class="spec-value" id="about-spec-format"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BANQUETS -->
+      <section class="section section-bordered" id="banquets">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow" data-i18n="banquets.eyebrow">
+                СОБЫТИЯ И ТОРЖЕСТВА
+              </p>
+              <h2 class="section-title" data-i18n="banquets.title">Банкеты</h2>
+            </div>
+            <div class="banquets-head-right">
+              <p class="section-lead" data-i18n="banquets.lead">
+                Камерные ужины, деловые приёмы и частные торжества с
+                индивидуальным меню, флористикой и отдельным сервисом.
+              </p>
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-open-drawer="banquet"
+                data-i18n="banquets.cta"
+              >
+                Отправить заявку
+              </button>
+            </div>
+          </div>
+
+          <div class="banquet-ledger reveal" id="banquet-ledger"></div>
+
+          <div class="vip-block reveal">
+            <div class="vip-head">
+              <p class="eyebrow" data-i18n="banquets.vipEyebrow">ПРИВАТНОСТЬ</p>
+              <h3 class="vip-title" data-i18n="banquets.vipTitle">
+                VIP-пространства
+              </h3>
+            </div>
+            <div class="vip-grid" id="vip-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer" id="contacts">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <span class="footer-logo">DIVAN</span>
+            <p class="footer-tagline" data-i18n="footer.tagline">
+              Авторская гастрономия, винная карта и садовая терраса.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-label" data-i18n="footer.phoneLabel"
+              >ТЕЛЕФОН</span
+            >
+            <a href="tel:+998710000000" class="footer-link" id="footer-phone"
+              >+998 71 000 00 00</a
+            >
+            <span class="footer-note" data-i18n="footer.bookingNote"
+              >Резерв столов и банкетов</span
+            >
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-label" data-i18n="footer.hoursLabel"
+              >РЕЖИМ РАБОТЫ</span
+            >
+            <span class="footer-value" data-i18n="footer.hoursValue"
+              >Ежедневно, 09:00 — 00:00</span
+            >
+            <span class="footer-note" data-i18n="footer.breakfastNote"
+              >Завтраки с 09:00 до 12:30</span
+            >
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-label" data-i18n="footer.addressLabel"
+              >АДРЕС</span
+            >
+            <span class="footer-value" data-i18n="footer.addressValue"
+              >Ташкент, ул. Амира Темура, 107Б</span
+            >
+            <span class="footer-note" data-i18n="footer.parkingNote"
+              >Собственная парковка и валет-сервис</span
+            >
+          </div>
+
+          <div class="footer-col footer-messengers">
+            <span class="footer-label">TELEGRAM</span>
+            <div class="telegram-stack">
+              <a
+                href="https://t.me/divan_concierge"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-telegram"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.6-1.3z"
+                  ></path>
+                </svg>
+                <span data-i18n="footer.tgManager">Telegram-менеджер</span>
+                <span class="tg-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://t.me/divan_restaurant"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-telegram btn-telegram-gold"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.6-1.3z"
+                  ></path>
+                </svg>
+                <span data-i18n="footer.tgChannel">Telegram-канал</span>
+                <span class="tg-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span class="footer-copy" data-i18n="footer.copy"
+            >© 2026 DIVAN. Временные демонстрационные данные.</span
+          >
+          <button type="button" class="btn-top" id="scroll-top-btn">
+            <span data-i18n="footer.toTop">Наверх</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= SLIDE-OVER DRAWERS ================= -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Drawer: Menu -->
+    <aside
+      class="drawer drawer-wide"
+      id="drawer-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-menu-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow" id="drawer-menu-tag"></p>
+          <h3 class="drawer-title" id="drawer-menu-title"></h3>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          data-close-drawer
+          aria-label="Закрыть"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="category-slider-bar">
+        <button
+          type="button"
+          class="slider-arrow slider-arrow-prev"
+          id="cat-slider-prev"
+          aria-label="Предыдущие категории"
+        >
+          ‹
+        </button>
+        <div class="category-slider-viewport">
+          <div
+            class="category-slider-track"
+            id="drawer-menu-tabs"
+            role="tablist"
+          ></div>
+        </div>
+        <button
+          type="button"
+          class="slider-arrow slider-arrow-next"
+          id="cat-slider-next"
+          aria-label="Следующие категории"
+        >
+          ›
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="dish-list" id="drawer-dish-list"></div>
+        <p class="drawer-footnote" data-i18n="menu.footnote">
+          * Позиции и цены носят ознакомительный характер и будут обновлены
+          перед запуском.
+        </p>
+      </div>
+
+      <div class="drawer-foot">
+        <button
+          type="button"
+          class="btn btn-primary btn-full"
+          data-open-drawer="booking"
+          data-i18n="hero.cta"
+        >
+          Забронировать стол
+        </button>
+      </div>
+    </aside>
+
+    <!-- Drawer: About Details -->
+    <aside
+      class="drawer"
+      id="drawer-about"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-about-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow" data-i18n="about.eyebrow">ПРОСТРАНСТВО</p>
+          <h3
+            class="drawer-title"
+            id="drawer-about-title"
+            data-i18n="about.drawerTitle"
+          >
+            Философия и архитектура
+          </h3>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          data-close-drawer
+          aria-label="Закрыть"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body about-drawer-body">
+        <p class="drawer-lead" data-i18n="about.drawerLead">
+          Divan задуман как дом для неспешных встреч: натуральный камень,
+          приглушённый тёплый свет, открытая кухня на углях и тихий внутренний
+          сад.
+        </p>
+
+        <div class="drawer-info-card">
+          <h4 data-i18n="spaces.terrace.title">Терраса</h4>
+          <p data-i18n="spaces.terrace.full">
+            Всесезонная панорамная терраса с раздвижным остеклением, мягким
+            инфракрасным обогревом и видом на зелёный двор. Идеальна для
+            завтраков и долгих летних вечеров.
+          </p>
+        </div>
+
+        <div class="drawer-info-card">
+          <h4 data-i18n="spaces.garden.title">Сад</h4>
+          <p data-i18n="spaces.garden.full">
+            Приватный внутренний двор в тени взрослых чинар и пряных трав.
+            Камерная посадка, акустическая тишина и мягкая вечерняя подсветка
+            дорожек.
+          </p>
+        </div>
+
+        <div class="drawer-info-card">
+          <h4 data-i18n="spaces.floors.title">Два этажа</h4>
+          <p data-i18n="spaces.floors.full">
+            На первом этаже расположен основной зал с открытым грилем, баром и
+            винной комнатой. Второй этаж отведён под спокойный лаунж, вечерние
+            ужины и приватные VIP-кабинеты.
+          </p>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button
+          type="button"
+          class="btn btn-primary btn-full"
+          data-open-drawer="booking"
+          data-i18n="hero.cta"
+        >
+          Забронировать стол
+        </button>
+      </div>
+    </aside>
+
+    <!-- Drawer: Table Reservation -->
+    <aside
+      class="drawer"
+      id="drawer-booking"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-booking-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow" data-i18n="booking.eyebrow">РЕЗЕРВ СТОЛА</p>
+          <h3
+            class="drawer-title"
+            id="drawer-booking-title"
+            data-i18n="booking.title"
+          >
+            Забронировать стол
+          </h3>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          data-close-drawer
+          aria-label="Закрыть"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form class="drawer-body form-stack" id="booking-form">
+        <div class="form-field">
+          <label for="booking-name" data-i18n="form.name">Имя</label>
+          <input
+            type="text"
+            id="booking-name"
+            name="name"
+            required
+            data-i18n-placeholder="form.namePlaceholder"
+            placeholder="Как к вам обращаться"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="booking-phone" data-i18n="form.phone">Телефон</label>
+          <input
+            type="tel"
+            id="booking-phone"
+            name="phone"
+            required
+            placeholder="+998 __ ___ __ __"
+          />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="booking-date" data-i18n="form.date">Дата</label>
+            <input type="date" id="booking-date" name="date" required />
+          </div>
+
+          <div class="form-field">
+            <label for="booking-time" data-i18n="form.time">Время</label>
+            <input
+              type="time"
+              id="booking-time"
+              name="time"
+              value="19:30"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="booking-guests" data-i18n="form.guests">Гости</label>
+            <select id="booking-guests" name="guests">
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="6">6</option>
+              <option value="8">8+</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="booking-zone" data-i18n="form.zone">Зона посадки</label>
+            <select id="booking-zone" name="zone">
+              <option value="main" data-i18n="zones.main">Основной зал</option>
+              <option value="terrace" data-i18n="spaces.terrace.title">
+                Терраса
+              </option>
+              <option value="garden" data-i18n="spaces.garden.title">
+                Сад
+              </option>
+              <option value="lounge" data-i18n="zones.lounge">
+                Второй этаж / Лаунж
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="booking-comment" data-i18n="form.comment"
+            >Пожелания</label
+          >
+          <textarea
+            id="booking-comment"
+            name="comment"
+            rows="3"
+            data-i18n-placeholder="form.commentPlaceholder"
+            placeholder="Повод, предпочтения по столику или аллергии"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full"
+          data-i18n="booking.submit"
+        >
+          Подтвердить бронь
+        </button>
+      </form>
+    </aside>
+
+    <!-- Drawer: Banquet Request -->
+    <aside
+      class="drawer"
+      id="drawer-banquet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-banquet-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow" data-i18n="banquets.eyebrow">
+            СОБЫТИЯ И ТОРЖЕСТВА
+          </p>
+          <h3
+            class="drawer-title"
+            id="drawer-banquet-title"
+            data-i18n="banquetForm.title"
+          >
+            Заявка на банкет
+          </h3>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          data-close-drawer
+          aria-label="Закрыть"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form class="drawer-body form-stack" id="banquet-form">
+        <div class="form-field">
+          <label for="banquet-hall" data-i18n="banquetForm.hall"
+            >Зал или VIP-пространство</label
+          >
+          <select id="banquet-hall" name="hall"></select>
+        </div>
+
+        <div class="form-field">
+          <label for="banquet-name" data-i18n="form.name">Имя</label>
+          <input
+            type="text"
+            id="banquet-name"
+            name="name"
+            required
+            data-i18n-placeholder="form.namePlaceholder"
+            placeholder="Как к вам обращаться"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="banquet-phone" data-i18n="form.phone">Телефон</label>
+          <input
+            type="tel"
+            id="banquet-phone"
+            name="phone"
+            required
+            placeholder="+998 __ ___ __ __"
+          />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="banquet-date" data-i18n="form.date">Дата события</label>
+            <input type="date" id="banquet-date" name="date" required />
+          </div>
+
+          <div class="form-field">
+            <label for="banquet-guests" data-i18n="form.guests"
+              >Кол-во гостей</label
+            >
+            <input
+              type="number"
+              id="banquet-guests"
+              name="guests"
+              min="6"
+              max="200"
+              value="30"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="banquet-comment" data-i18n="form.comment"
+            >Детали мероприятия</label
+          >
+          <textarea
+            id="banquet-comment"
+            name="comment"
+            rows="3"
+            data-i18n-placeholder="banquetForm.placeholder"
+            placeholder="Формат (банкет, фуршет, деловой ужин), пожелания по меню"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full"
+          data-i18n="banquets.cta"
+        >
+          Отправить заявку
+        </button>
+      </form>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
