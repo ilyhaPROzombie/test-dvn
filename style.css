@@ -189,6 +189,16 @@ canvas {
   padding: 0 32px;
 }
 
+::selection {
+  background-color: var(--accent-red);
+  color: var(--bg-page);
+}
+
+html {
+  scrollbar-color: var(--accent-red) var(--bg-page);
+  scrollbar-width: thin;
+}
+
 /* ==========================================================================
    3. BUTTONS & REUSABLE UI
    ========================================================================== */
