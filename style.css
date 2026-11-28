@@ -199,6 +199,22 @@ html {
   scrollbar-width: thin;
 }
 
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-page);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--accent-red);
+    border-radius: 4px;
+  }
+}
+
 /* ==========================================================================
    3. BUTTONS & REUSABLE UI
    ========================================================================== */
